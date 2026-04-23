@@ -6,7 +6,6 @@ from service.BalanceSheetService import BalanceSheetService
 from factory.SplitStrategyFactory import SplitStrategyFactory
 from enums.SplitType import SplitType
 from typing import List
-import uuid
 
 class ExpenseService:
 
