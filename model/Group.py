@@ -11,12 +11,19 @@ class Group:
         self.expenses = []
         self.userwise_balancesheet = {}
     
-    
+
     def getGroupId(self):
         return self.group_id
     
     def getGroupName(self):
         return self.group_name
+    
+    def getGroupAllMembers(self):
+        return self.users
+    
+    def getGroupAllExpenses(self):
+        return self.expenses
+
     
     def getBalanceSheet(self):
         return self.userwise_balancesheet
