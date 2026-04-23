@@ -1,6 +1,7 @@
 
 from model.User import User
 from model.Expenses import Expenses
+from model.BalanceSheet import BalanceSheet
 
 class Group:
 
@@ -25,12 +26,13 @@ class Group:
         return self.expenses
 
     
-    def getBalanceSheet(self):
-        return self.userwise_balancesheet
+    def getBalanceSheet(self, user_class_obj: User):
+        return self.userwise_balancesheet.get(user_class_obj, None)
 
 
     def addMember(self, user_class_obj: User):
         self.users.append(user_class_obj)
+        self.userwise_balancesheet.setdefault(user_class_obj, BalanceSheet())
 
     def addExpenses(self, expenses_class_obj: Expenses):
         self.expenses.append(expenses_class_obj)
