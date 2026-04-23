@@ -25,4 +25,22 @@ class BalanceSheet:
         self.userwise_balanceamt.clear()
 
     def print(self, user_class_obj: User):
-        pass
+        youOwe = 0.00
+        youGetBack = 0.00
+        for amount in self.userwise_balanceamt.values():
+            if amount<0:
+                youOwe+= -amount
+            else:
+                youGetBack+= amount
+        print(f"BalanceSheetOf: {user_class_obj.getUserName()}")
+        print(f"TotalYouPaid: {self.total_paid}")
+        print(f"TotalExpenses: {self.total_expenses}")
+        print(f"TotalYouOwe: {youOwe}")
+        print(f"TotalYouGetBack: {youGetBack}")
+        for each_user_class_obj, amount in self.userwise_balanceamt.items():
+            if amount > 0:
+                print(f"You get back {amount} from {each_user_class_obj.getUserName()}")
+            elif amount < 0:
+                print(f"You owe {-amount} to {each_user_class_obj.getUserName()}")
+        print(f"---------------------------\n")
+        print(f"---------------------------\n")
