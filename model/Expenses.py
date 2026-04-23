@@ -6,7 +6,7 @@ from typing import List
 
 class Expenses:
 
-    def __init__(self, expenses_id, description: str, amount: str, paid_user_class_obj: User, participant_user_splits: List[Split], split_type: SplitType):
+    def __init__(self, expenses_id: str, description: str, amount: float, paid_user_class_obj: User, participant_user_splits: List[Split], split_type: SplitType):
         self.expenses_id = expenses_id
         self.description = description
         self.amount = amount
