@@ -13,3 +13,5 @@ class Expenses:
         self.paid_user_class_obj = paid_user_class_obj
         self.participant_user_splits = participant_user_splits
         self.split_type = split_type
+
+    
