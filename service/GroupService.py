@@ -42,8 +42,11 @@ class GroupService:
             raise Exception (f"GroupID: {group_id} details not found to add given expenses")
 
     def simplifyDebts(self, group_id: str):
-        pass
-
+        group_class_obj = self.getGroupDetails(group_id)
+        if group_class_obj!=None:
+            self.debt_simplification_service_class_obj.simplifyDebts(group_class_obj)
+        else:
+            raise Exception (f"GroupID: {group_id} details not found to simplify the debts")
 
     def printBalances(self, group_id: str):
         group_class_obj = self.getGroupDetails(group_id)
