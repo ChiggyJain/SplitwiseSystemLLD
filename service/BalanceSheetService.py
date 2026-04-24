@@ -9,7 +9,7 @@ class BalanceSheetService:
     def __init__(self):
         pass
 
-    def updateBalance(group_class_obj: Group, paid_by_user_class_obj: User, participant_user_split_list: List[Split]):
+    def updateBalance(self, group_class_obj: Group, paid_by_user_class_obj: User, participant_user_split_list: List[Split]):
         totalAmount = sum(
             each_participant_user_split_class_obj.getParticipantUserAmount()
             for each_participant_user_split_class_obj in participant_user_split_list
