@@ -9,6 +9,16 @@ class BalanceSheet:
         self.userwise_balanceamt = {}
 
 
+    def getUserPaidTotalAmt(self):
+        return self.total_paid
+    
+    def getUserTotalExpenses(self):
+        return self.total_expenses
+    
+    def getUserWiseBalanceAmt(self):
+        return self.userwise_balanceamt
+
+
     def addTotalPaid(self, amount):
         self.total_paid+= amount
 

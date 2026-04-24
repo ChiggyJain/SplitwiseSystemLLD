@@ -13,9 +13,9 @@ class ExpenseService:
         self.balancesheet_service_class_obj = balancesheet_service_class_obj
 
 
-    def addExpenses(self, expenses_id: str, group_class_obj: Group, description: str, amount: float, paid_by_user_class_obj: User, participants_user_class_obj: List[User], split_type: SplitType, metadata:dict):
+    def addExpenses(self, expenses_id: str, group_class_obj: Group, description: str, amount: float, paid_by_user_class_obj: User, participants_user_class_obj_list: List[User], split_type: SplitType, metadata: dict):
         split_strategy_class_obj = SplitStrategyFactory.getStrategy(split_type)
-        participant_user_split_list = split_strategy_class_obj.split(amount, participants_user_class_obj, metadata)
+        participant_user_split_list = split_strategy_class_obj.split(amount, participants_user_class_obj_list, metadata)
         expenses_class_obj = Expenses(expenses_id, description, amount, paid_by_user_class_obj, participant_user_split_list, split_type)
         group_class_obj.addExpenses(expenses_class_obj)
         self.balancesheet_service_class_obj.updateBalance(group_class_obj, paid_by_user_class_obj, participant_user_split_list)
