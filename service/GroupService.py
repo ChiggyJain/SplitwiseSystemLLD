@@ -66,7 +66,7 @@ class GroupService:
                     print(f"UserName: {group_each_user_class_obj.getUserName()}, TotalPaid: {user_balancesheet_class_obj.getUserPaidTotalAmt()}, TotalExpenses: {user_balancesheet_class_obj.getUserTotalExpenses()}, YouOweTotal: {youOwe}, YouGetTotal: {youGetBack}")
                     for user_class_obj, balanceamt in user_balancesheet_class_obj.getUserWiseBalanceAmt().items():
                         direction = "← get" if balanceamt > 0 else "→ owe"
-                        print(f"{direction} {abs(balanceamt):.2f} {user_class_obj.get_name()}")
+                        print(f"{direction} {abs(balanceamt):.2f} {user_class_obj.getUserName()}")
                 else:
                     print(f"No balancesheet found for UserName: {group_each_user_class_obj.getUserName()}")
         else:
