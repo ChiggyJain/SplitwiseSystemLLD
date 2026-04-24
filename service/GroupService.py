@@ -57,7 +57,7 @@ class GroupService:
                 if user_balancesheet_class_obj!=None:
                     youOwe = 0
                     youGetBack = 0
-                    all_balance_amt_list = [user_balancesheet_class_obj.getUserWiseBalanceAmt().values()]
+                    all_balance_amt_list = list(user_balancesheet_class_obj.getUserWiseBalanceAmt().values())
                     for each_balance_amt in all_balance_amt_list:
                         if each_balance_amt<0:
                            youOwe+= -each_balance_amt
