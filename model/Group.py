@@ -26,7 +26,10 @@ class Group:
         return self.expenses
 
     
-    def getBalanceSheet(self, user_class_obj: User):
+    def getGroupAllUserBalanceSheet(self):
+        return self.userwise_balancesheet
+    
+    def getGroupUserBalanceSheet(self, user_class_obj: User):
         return self.userwise_balancesheet.get(user_class_obj, None)
 
 

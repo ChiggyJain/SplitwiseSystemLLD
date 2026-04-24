@@ -53,7 +53,7 @@ class GroupService:
         if group_class_obj!=None:
             group_all_user_class_obj_list = group_class_obj.getGroupAllMembers()
             for group_each_user_class_obj in group_all_user_class_obj_list:
-                user_balancesheet_class_obj = group_class_obj.getBalanceSheet(group_each_user_class_obj)
+                user_balancesheet_class_obj = group_class_obj.getGroupUserBalanceSheet(group_each_user_class_obj)
                 if user_balancesheet_class_obj!=None:
                     youOwe = 0, youGetBack = 0
                     all_balance_amt_list = [user_balancesheet_class_obj.getUserWiseBalanceAmt().values()]
