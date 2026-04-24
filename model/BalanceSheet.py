@@ -27,7 +27,7 @@ class BalanceSheet:
 
     def addBalance(self, user_class_obj: User, amount: float):
         user_balanceamt = self.userwise_balanceamt.get(user_class_obj, 0) + amount
-        self.userwise_balanceamt.put(user_class_obj, user_balanceamt)
+        self.userwise_balanceamt[user_class_obj] = user_balanceamt
         if user_balanceamt==0:
             self.userwise_balanceamt.pop(user_class_obj)
     
