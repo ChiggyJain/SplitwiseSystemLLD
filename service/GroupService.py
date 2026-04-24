@@ -17,7 +17,7 @@ class GroupService:
 
 
     def getGroupDetails(self, group_id: str):
-        return self.group_repository_class_obj.get(group_id, None)
+        return self.group_repository_class_obj.findById(group_id)
 
 
     def createGroup(self, group_id: str, group_name: str, participant_user_class_obj_list: List[User]):
@@ -55,7 +55,8 @@ class GroupService:
             for group_each_user_class_obj in group_all_user_class_obj_list:
                 user_balancesheet_class_obj = group_class_obj.getGroupUserBalanceSheet(group_each_user_class_obj)
                 if user_balancesheet_class_obj!=None:
-                    youOwe = 0, youGetBack = 0
+                    youOwe = 0
+                    youGetBack = 0
                     all_balance_amt_list = [user_balancesheet_class_obj.getUserWiseBalanceAmt().values()]
                     for each_balance_amt in all_balance_amt_list:
                         if each_balance_amt<0:

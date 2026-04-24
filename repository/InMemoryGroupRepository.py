@@ -14,4 +14,4 @@ class InMemoryGroupRepository(GroupRepository):
 
     
     def save(self, group_class_obj: Group):
-        self.groups.put(group_class_obj.getGroupId(), group_class_obj)
+        self.groups[group_class_obj.getGroupId()] = group_class_obj
