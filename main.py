@@ -39,8 +39,8 @@ def Demo():
     group_service_class_obj.addExpenses(created_groupId1, expensesId2, "Lunch Day-2", 100, user_class_obj2, [user_class_obj2, user_class_obj3], SplitType.EQUAL, {})
 
     # printing the balances
-    # group_service_class_obj.simplifyDebts(created_groupId1)
-    group_service_class_obj.printBalances(created_groupId1)
+    group_service_class_obj.simplifyDebts(created_groupId1)
+    # group_service_class_obj.printBalances(created_groupId1)
 
 
 

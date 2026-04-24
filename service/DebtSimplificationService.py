@@ -18,8 +18,8 @@ class DebtSimplificationService:
             netBalances = 0
             user_balancesheet_class_obj = group_all_user_balancesheet_class_obj.get(group_each_user_class_obj, None)
             if user_balancesheet_class_obj!=None:
-                netBalances = sum(user_balancesheet_class_obj.values())
-            userwise_netbalances.put(group_each_user_class_obj, netBalances)
+                netBalances = sum(user_balancesheet_class_obj.getUserWiseBalanceAmt().values())
+            userwise_netbalances[group_each_user_class_obj] = netBalances
             user_balancesheet_class_obj.clearBalance()
         
         # Step 2: Separate creditors and debtors
@@ -44,8 +44,8 @@ class DebtSimplificationService:
             settled = min(credit_amount, -debit_amount)
 
             # Update balance sheets (both sides)
-            group_all_user_balancesheet_class_obj[creditor_userclass_obj].add_balance(debtor_userclass_obj, settled)
-            group_all_user_balancesheet_class_obj[debtor_userclass_obj].add_balance(creditor_userclass_obj, -settled)
+            group_all_user_balancesheet_class_obj[creditor_userclass_obj].addBalance(debtor_userclass_obj, settled)
+            group_all_user_balancesheet_class_obj[debtor_userclass_obj].addBalance(creditor_userclass_obj, -settled)
 
             # Update net balances
             new_credit = credit_amount - settled
