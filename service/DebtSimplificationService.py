@@ -31,9 +31,7 @@ class DebtSimplificationService:
                 heapq.heappush(creditors, (-netBalances, group_each_user_class_obj))
             elif netBalances < 0:
                 heapq.heappush(debtors, (netBalances, group_each_user_class_obj))
-        print(f"creditors: {creditors}")
-        print(f"debtors: {debtors}")
-
+       
         # Step 3: match and settle
         while creditors and debtors:
 

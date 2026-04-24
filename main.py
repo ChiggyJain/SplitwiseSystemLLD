@@ -40,7 +40,7 @@ def Demo():
 
     # printing the balances
     group_service_class_obj.simplifyDebts(created_groupId1)
-    # group_service_class_obj.printBalances(created_groupId1)
+    group_service_class_obj.printBalances(created_groupId1)
 
 
 
